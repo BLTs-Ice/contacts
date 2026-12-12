@@ -1,8 +1,10 @@
 # Contacts
 
-<img src="docs/screenshot.png" width="270" alt="Contacts list sorted alphabetically">
-
 A local vCard address book for Linux phones. Find people by name, company or number. Edit contact details, add photos and import vCards from other devices. Contacts works offline without a modem.
+
+<img src="docs/screenshot.png" alt="Contacts sorted alphabetically" width="230"> <img src="docs/card.png" alt="Contact details with call and message shortcuts" width="230"> <img src="docs/edit.png" alt="Edit a contact and add a photo" width="230">
+
+The [demo address book](tools/demo.vcf) uses fictional names and numbers. All three views show the same local data.
 
 ## Files and photos
 
@@ -31,12 +33,17 @@ For software-rendered labwc sessions, configure with `-DCONTACTS_DBUS_SOFTWARE=O
 
 ## Try sample data
 
-The demo uses a temporary directory. Run it in a separate session with no active telephony agent.
+Use a temporary home and an isolated session bus for demos. The examples use the +1 country code. No SIM or running modem is required.
 
 ```sh
-export CONTACTS_DIR="$(mktemp -d)"
-./build/contacts import tools/demo.vcf
-./build/contacts
+(
+  dir="$(mktemp -d)"
+  export HOME="$dir" XDG_DATA_HOME="$dir/data" XDG_CONFIG_HOME="$dir/config" XDG_STATE_HOME="$dir/state"
+  export PHONE_COUNTRY_CODE=1 CONTACTS_DIR="$dir/people"
+  mkdir -p "$CONTACTS_DIR"
+  ./build/contacts import tools/demo.vcf
+  dbus-run-session -- ./build/contacts
+)
 ```
 
 ## Language and appearance
@@ -44,6 +51,8 @@ export CONTACTS_DIR="$(mktemp -d)"
 [English](src/i18n/en.json) and [Turkish](src/i18n/tr.json) are embedded in the app. The language follows `~/.config/omarchy/language`. English is the fallback. For a new language, add the translated JSON next to these files and register it in [resources.qrc](src/resources.qrc). Preserve placeholders and plural categories. Run the catalog tests before submitting a change.
 
 All three apps honor `PHONE_COUNTRY_CODE`. A Turkish system locale or the value `90` enables Turkish national number formatting. In other regions national numbers pass through as dialled. An explicit international prefix is preserved. Use the same setting for the agent and all three apps.
+
+Omarchy A packages can set `-DOMARCHY_ICON_SETS=ON` when configuring CMake with the system prefix. This installs theme templates in the Papercraft and Arcade sets. The Original set uses the standard hicolor SVG. For an existing per-user installation, use the [theme icon helper](https://github.com/BLTs-Ice/phone/blob/main/tools/theme-icons) from Phone.
 
 The [icon template](share/contacts.svg.tpl) follows the Omarchy palette. A package can place it at `$OMARCHY_PATH/icons/papercraft/contacts.svg.tpl` and in the corresponding Arcade directory. Per-user overrides live in `~/.config/omarchy/icons/<set>/`. Omarchy leaves an existing user SVG in place. Keep a backup of the stock [SVG](share/contacts.svg) when converting a local installation. Reinstalling Contacts preserves an existing theme link.
 
