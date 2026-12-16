@@ -2,6 +2,20 @@
 
 A local vCard address book for Linux phones. Find people by name, company or number. Edit contact details, add photos and import vCards from other devices. Contacts works offline without a modem.
 
+## Install on Omarchy A
+
+Run as your desktop user in a terminal on the ARM64 phone.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BLTs-Ice/contacts/main/install.sh | bash
+```
+
+Open Contacts from the launcher or run `contacts`. The address book works offline. SIM import needs a compatible modem provider. Calling and sending messages use the separate Phone and Messages apps.
+
+If [Phone Suite](https://github.com/BLTs-Ice/phone-suite) is installed, the script leaves the bundle in place. Update the suite to update this component.
+
+The [installer](install.sh) verifies the SHA-256 digest and package identity before asking pacman to install the [ARM64 release](https://github.com/BLTs-Ice/contacts/releases/tag/v1.0.0). The [build recipe](packaging/PKGBUILD) is available separately. To remove this standalone package, run `sudo pacman -R contacts`.
+
 ## Recommended
 
 [Phone Suite](https://github.com/BLTs-Ice/phone-suite) bundles Phone, Contacts, Messages and the Mobile Data panel. Contacts works on its own as an offline address book.
