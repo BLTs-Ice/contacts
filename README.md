@@ -30,7 +30,7 @@ The [demo address book](tools/demo.vcf) uses fictional names and numbers. All th
 
 ## Files and photos
 
-Contacts stores one vCard per person under `~/.local/share/contacts/phone/`. It keeps unrecognized properties when editing a card and skips a repeated import of an existing name and numbers. Open a `.vcf` file, use **Import** or run `contacts import FILE...`.
+Contacts stores one vCard per person under `~/.local/share/contacts/phone/`. It keeps unrecognized properties when editing a card and skips a repeated import of an existing name and numbers. Open a `.vcf` file, use **Import** or run `contacts import FILE...`. Where the desktop has no file chooser, as on Omarchy A, **Import** lists the `.vcf` files in your home folder, Downloads, Documents and on plugged-in disks.
 
 Tap the portrait in the editor to choose a local JPEG, PNG or WebP. Saving embeds a square JPEG up to 320 × 320 in the vCard. The source image stays intact. Removing the portrait restores the initials or default avatar. Existing embedded JPEG, PNG and WebP images are supported. The reader never fetches a remote image.
 
