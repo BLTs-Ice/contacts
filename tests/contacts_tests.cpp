@@ -17,6 +17,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include "appservice.h"
 #include "backend.h"
 #include "contactbook.h"
 #include "contactphoto.h"
@@ -830,6 +831,38 @@ private slots:
         picker.openVCard();
         QTRY_COMPARE(unavailable.count(), 1);
         QCOMPARE(failed.count(), 0);
+    }
+
+    void secondStartHandsItsFilesToTheFirst() {
+        QTemporaryDir dir;
+        QVERIFY(write(dir.path() + "/in.vcf", TwoCards));
+        const QStringList files = AppService::filesFrom({"--x", dir.path() + "/./in.vcf", dir.path() + "/none.vcf"});
+        QCOMPARE(files, QStringList{dir.path() + "/in.vcf"});
+        QDBusConnection bus = QDBusConnection::sessionBus();
+        if (!bus.isConnected() || bus.interface()->isServiceRegistered("org.omarchy.ContactsApp"))
+            QSKIP("no session bus of its own");
+        ContactBook book(dir.path() + "/contacts");
+        Backend backend(&book, nullptr);
+        AppService first;
+        connect(&first, &AppService::importRequested, &backend, &Backend::importPath);
+        QSignalSpy shown(&first, &AppService::showRequested);
+        QVERIFY(first.claim());
+        // The second start is a program of its own, as a file manager runs it.
+        const QString program = QCoreApplication::applicationDirPath() + "/contacts";
+        QProcess second;
+        second.setProcessChannelMode(QProcess::ForwardedChannels);
+        QProcessEnvironment environment = QProcessEnvironment::systemEnvironment();
+        environment.insert("CONTACTS_DIR", dir.path() + "/second");
+        second.setProcessEnvironment(environment);
+        second.start(program, files);
+        QTRY_COMPARE_WITH_TIMEOUT(shown.count(), 1, 10000);
+        QTRY_COMPARE(second.state(), QProcess::NotRunning);
+        QCOMPARE(second.exitCode(), 0);
+        QCOMPARE(book.entries().size(), 3);
+        QCOMPARE(backend.notice(), QString("3 contacts imported"));
+        QVERIFY(!QDir(dir.path() + "/second").exists());
+        QVERIFY(bus.unregisterService("org.omarchy.ContactsApp"));
+        bus.unregisterObject("/org/omarchy/ContactsApp");
     }
 
     void importsFromTheListWithoutAFileChooser() {

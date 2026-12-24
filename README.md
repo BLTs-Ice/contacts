@@ -44,7 +44,7 @@ The import reads the card without modifying it. It skips hidden or incomplete pr
 
 Phone and Messages read the same address book. **Call** and **Message** open the appropriate application over the session bus. The [provider guide](https://github.com/BLTs-Ice/phone/blob/main/docs/modems.md) covers porting the telephony service to another model.
 
-The `org.omarchy.ContactsApp` service provides `Show`, `Add(number)` and `Edit(key)`. It preserves an unsaved edit if another application requests a different card. Phone can open an editor from its contact details page. The hardware integration was tested on an iPhone 8 Plus running Omarchy A.
+The `org.omarchy.ContactsApp` service provides `Show`, `Add(number)`, `Edit(key)` and `Import(path)`. It preserves an unsaved edit if another application requests a different card. Phone can open an editor from its contact details page. The hardware integration was tested on an iPhone 8 Plus running Omarchy A.
 
 ## Build and install
 
