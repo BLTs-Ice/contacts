@@ -14,6 +14,7 @@ conflicts=(phone-suite)
 makedepends=(cmake pkgconf)
 checkdepends=(dbus ttf-dejavu)
 options=(!debug !lto)
+install=contacts.install
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
 sha256sums=('d61f23dfe44f006b9ac3ed835cf99b74d691cd2faf44c9925fc17bd3a984ee8d')
 PKGEXT='.pkg.tar.zst'
